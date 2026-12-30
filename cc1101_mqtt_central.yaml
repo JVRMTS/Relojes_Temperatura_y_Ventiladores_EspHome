@@ -1,6 +1,5 @@
 # Autor: @JMTS
 # Creado: 2026-10-18
-
 substitutions:
   device_name: cc1101-mqtt-central
   friendly_name: CC1101 MQTT Central
@@ -41,8 +40,8 @@ ota:
 wifi:
   ssid: ${wifi_ssid}
   password: ${wifi_password}
-  fast_connect: true
-  output_power: 8.5dB
+  #fast_connect: true
+  #output_power: 8.5dB
   power_save_mode: none
   manual_ip:
     static_ip: 192.168.1.18
@@ -274,6 +273,7 @@ fan:
   - platform: template
     name: "Ventilador Salón"
     speed_count: 5
+    restore_mode: NO_RESTORE
     on_turn_on:
       - script.execute:
           id: transmit_fan_rf_command
